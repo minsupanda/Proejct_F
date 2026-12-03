@@ -16,6 +16,7 @@ namespace ProjectF.Combat
         [SerializeField] private RecruitmentSettings settings;
         [SerializeField] private LordGrowth lordGrowth;
         [SerializeField] private EstateStockpile stockpile;
+        [SerializeField] private EstatePopulation population;
         [SerializeField] private PortalInvasion invasion;
         [SerializeField] private NavigationWorld2D navigation;
         [SerializeField] private UnitCombat soldierPrefab;
@@ -27,6 +28,7 @@ namespace ProjectF.Combat
         private float nextExitCheck, nextRosterCheck;
         private int lastCount, serial;
         private EstatePayment payment;
+        private PopulationReservation populationReservation;
         public event Action Changed;
         public RecruitmentSettings Settings => settings;
         public int MaximumAllies => settings != null ? Mathf.Min(64, settings.MaximumAllies
@@ -40,7 +42,8 @@ namespace ProjectF.Combat
         public bool PreparationAvailable => initialized && isActiveAndEnabled && invasion != null
             && invasion.isActiveAndEnabled && invasion.State == InvasionState.Ready && Time.timeScale > 0;
         public bool CanTrain => PreparationAvailable && !changingSlot && !IsTraining && stockpile.isActiveAndEnabled
-            && AlliedCount < MaximumAllies && stockpile.CanPay(settings.WoodCost, settings.FoodCost);
+            && AlliedCount < MaximumAllies && HasCivilian && stockpile.CanPay(settings.WoodCost, settings.FoodCost);
+        public bool HasCivilian => population == null || population.CanReserveRecruit;
         public bool HasWood => stockpile != null && settings != null && stockpile.Wood >= settings.WoodCost;
         public bool HasFood => stockpile != null && settings != null && stockpile.Food >= settings.FoodCost;
         public int CancellationRefund => IsTraining && payment != null ? payment.Wood : 0;
@@ -52,6 +55,7 @@ namespace ProjectF.Combat
             if (invasion != null) invasion.Changed += OnContextChanged;
             if (stockpile != null) stockpile.Changed += OnContextChanged;
             if (lordGrowth != null) lordGrowth.Changed += OnContextChanged;
+            if (population != null) population.Changed += OnContextChanged;
             if (initialized) OnContextChanged();
         }
         private void OnDisable()
@@ -59,6 +63,7 @@ namespace ProjectF.Combat
             if (invasion != null) invasion.Changed -= OnContextChanged;
             if (stockpile != null) stockpile.Changed -= OnContextChanged;
             if (lordGrowth != null) lordGrowth.Changed -= OnContextChanged;
+            if (population != null) population.Changed -= OnContextChanged;
             if (IsTraining) State = RecruitmentState.Suspended;
             Changed?.Invoke();
         }
@@ -84,7 +89,9 @@ namespace ProjectF.Combat
         private void BeginPaidSlot(EstatePayment receipt)
         {
             payment = receipt;
+            populationReservation = population != null ? population.ReserveRecruit() : null;
             IsTraining = true; RemainingSeconds = settings.TrainingSeconds; nextExitCheck = 0;
+            if (population != null) population.NotifyChanged();
         }
         /// <summary>Cancel the pending slot and refund its original payment, only during preparation.</summary>
         public bool TryCancelTraining()
@@ -96,8 +103,11 @@ namespace ProjectF.Combat
         }
         private void ClearTrainingSlot()
         {
+            if (population != null) population.SettleRecruit(populationReservation, false);
+            populationReservation = null;
             IsTraining = false; RemainingSeconds = 0; payment = null;
             nextExitCheck = 0; State = RecruitmentState.Idle;
+            if (population != null) population.NotifyChanged();
         }
         public RallyPointResult ValidateRallyPoint(Vector2 point)
         {
@@ -152,7 +162,8 @@ namespace ProjectF.Combat
                 if (lastCount != count) { lastCount = count; Changed?.Invoke(); }
             }
             if (!IsTraining) return;
-            if (!PreparationAvailable) { SetState(RecruitmentState.Suspended); return; }
+            if (!PreparationAvailable || (population != null && !population.isActiveAndEnabled))
+            { SetState(RecruitmentState.Suspended); return; }
             if (RemainingSeconds > 0)
             {
                 RemainingSeconds = Mathf.Max(0, RemainingSeconds - Time.deltaTime);
@@ -183,6 +194,7 @@ namespace ProjectF.Combat
                     recruit.gameObject.SetActive(true);
                     // Issue once at deployment. Later edits affect only future recruits, never player orders.
                     if (HasRallyPoint) recruit.Unit.MoveTo(RallyPoint);
+                    if (population != null) population.SettleRecruit(populationReservation, true);
                     invasion.RegisterDefender(recruit);
                     lastCount = AlliedCount;
                     // Roster and storage notifications cannot cancel or replace a deploying slot.
@@ -206,6 +218,7 @@ namespace ProjectF.Combat
         }
         private void OnDestroy()
         {
+            if (population != null) population.SettleRecruit(populationReservation, false);
             if (stockpile != null) stockpile.CompletePayment(payment);
             foreach (var recruit in recruits) if (recruit != null) recruit.Died -= RemoveDeadRecruits;
         }
