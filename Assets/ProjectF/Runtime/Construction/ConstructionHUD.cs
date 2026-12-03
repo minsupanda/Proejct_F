@@ -81,7 +81,8 @@ namespace ProjectF.Construction
                 }
             }
             else if (!construction.CanAfford) hint = "Not enough wood";
-            string item = placement.IsPlacingFarm ? "FARM " + construction.FarmSettings.WoodCost : "WALL " + construction.Settings.WallWoodCost;
+            string item = placement.IsPlacingHouse ? "HOUSE " + construction.PopulationSettings.HouseWoodCost
+                : placement.IsPlacingFarm ? "FARM " + construction.FarmSettings.WoodCost : "WALL " + construction.Settings.WallWoodCost;
             status.text = "WOOD " + stockpile.Wood + "  /  " + item + "  /  " + hint;
         }
         private void Update()

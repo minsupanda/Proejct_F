@@ -40,6 +40,7 @@ namespace ProjectF.Combat
             }
             else if (!preparation) hint = "Train during preparation";
             else if (recruitment.AlliedCount >= recruitment.MaximumAllies) hint = "Army capacity reached";
+            else if (!recruitment.HasCivilian) hint = "Need civilians / build a house";
             else if (!recruitment.HasWood) hint = "Need wood / gather trees";
             else if (!recruitment.HasFood) hint = "Need food / build a farm";
             string cost = recruitment.IsTraining

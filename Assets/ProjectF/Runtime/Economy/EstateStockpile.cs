@@ -68,11 +68,13 @@ namespace ProjectF.Economy
             finally { Changed?.Invoke(); }
             return true;
         }
-        public bool TrySpendFood(int amount)
+        public bool TrySpendFood(int amount) => TrySpendFood(amount, null);
+        internal bool TrySpendFood(int amount, Action commit)
         {
             if (!isActiveAndEnabled || amount <= 0 || Food < amount) return false;
             Food -= amount;
-            Changed?.Invoke();
+            try { commit?.Invoke(); }
+            finally { Changed?.Invoke(); }
             return true;
         }
         public bool CanAddWood(int amount) => isActiveAndEnabled && amount > 0 && Wood <= int.MaxValue - amount;
