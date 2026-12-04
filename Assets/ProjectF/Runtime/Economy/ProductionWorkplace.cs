@@ -4,13 +4,16 @@ using UnityEngine;
 
 namespace ProjectF.Economy
 {
+    public enum ProductionKind { Farm, Lumber }
     [DisallowMultipleComponent, RequireComponent(typeof(WallStructure))]
     public sealed class ProductionWorkplace : MonoBehaviour
     {
+        [SerializeField] private ProductionKind kind;
         private EstateLabor labor;
         private WallStructure structure;
         private WorkerReservation worker;
         private bool changing;
+        public ProductionKind Kind => kind;
         public bool HasWorker => worker != null && worker.Pending;
         public bool IsStaffed => HasWorker && isActiveAndEnabled && labor != null && labor.isActiveAndEnabled
             && labor.Population != null && labor.Population.isActiveAndEnabled;

@@ -1,0 +1,652 @@
+fileFormatVersion: 2
+guid: 549f0404bbaf5cf41ab02359ac83619f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4750005657245273193
+    second: LumberCamp_0
+  - first:
+      213: -3277495281167744763
+    second: LumberCamp_1
+  - first:
+      213: 3865132784250113124
+    second: LumberCamp_2
+  - first:
+      213: -1951515546298493195
+    second: LumberCamp_3
+  - first:
+      213: 8851184642071668837
+    second: LumberCamp_4
+  - first:
+      213: -4139541926768790018
+    second: LumberCamp_5
+  - first:
+      213: -5341259109835465607
+    second: LumberCamp_6
+  - first:
+      213: -2609066171632203770
+    second: LumberCamp_7
+  - first:
+      213: -2326655729842646272
+    second: LumberCamp_8
+  - first:
+      213: -3945328283682799007
+    second: LumberCamp_9
+  - first:
+      213: 7322942489616405673
+    second: LumberCamp_10
+  - first:
+      213: 8258857348699967739
+    second: LumberCamp_11
+  - first:
+      213: 263499223333825690
+    second: LumberCamp_12
+  - first:
+      213: -7977077380236201749
+    second: LumberCamp_13
+  - first:
+      213: 6068897002610475339
+    second: LumberCamp_14
+  - first:
+      213: 5555363090613806541
+    second: LumberCamp_15
+  - first:
+      213: -5593999921754774164
+    second: LumberCamp_16
+  - first:
+      213: 3591229021100544550
+    second: LumberCamp_17
+  - first:
+      213: 1781309276906178581
+    second: LumberCamp_18
+  - first:
+      213: -8652054975408968755
+    second: LumberCamp_19
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 256
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: LumberCamp_0
+      rect:
+        serializedVersion: 2
+        x: 858
+        y: 1185
+        width: 15
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96c43398af86be140800000000000000
+      internalID: 4750005657245273193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LumberCamp_1
+      rect:
+        serializedVersion: 2
+        x: 872
+        y: 1174
+        width: 27
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5014afc186ff382d0800000000000000
+      internalID: -3277495281167744763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LumberCamp_2
+      rect:
+        serializedVersion: 2
+        x: 898
+        y: 1192
+        width: 21
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46cc1f6f9c5b3a530800000000000000
+      internalID: 3865132784250113124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LumberCamp_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 15
+        width: 1291
+        height: 1162
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f6d93143f2dae4e0800000000000000
+      internalID: -1951515546298493195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LumberCamp_4
+      rect:
+        serializedVersion: 2
+        x: 622
+        y: 1150
+        width: 57
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56823105989b5da70800000000000000
+      internalID: 8851184642071668837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LumberCamp_5
+      rect:
+        serializedVersion: 2
+        x: 686
+        y: 1173
+        width: 17
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef53c12cc846d86c0800000000000000
+      internalID: -4139541926768790018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LumberCamp_6
+      rect:
+        serializedVersion: 2
+        x: 758
+        y: 1147
+        width: 25
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97c10f8832900e5b0800000000000000
+      internalID: -5341259109835465607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LumberCamp_7
+      rect:
+        serializedVersion: 2
+        x: 1048
+        y: 1141
+        width: 101
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 608cf5ce32cbacbd0800000000000000
+      internalID: -2609066171632203770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LumberCamp_8
+      rect:
+        serializedVersion: 2
+        x: 536
+        y: 1157
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0031a1cd0fe06bfd0800000000000000
+      internalID: -2326655729842646272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LumberCamp_9
+      rect:
+        serializedVersion: 2
+        x: 794
+        y: 1072
+        width: 13
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16209c844d06f39c0800000000000000
+      internalID: -3945328283682799007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LumberCamp_10
+      rect:
+        serializedVersion: 2
+        x: 829
+        y: 1035
+        width: 52
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a4533c456150a560800000000000000
+      internalID: 7322942489616405673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LumberCamp_11
+      rect:
+        serializedVersion: 2
+        x: 872
+        y: 1074
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf0d2e7500b5d9270800000000000000
+      internalID: 8258857348699967739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LumberCamp_12
+      rect:
+        serializedVersion: 2
+        x: 712
+        y: 1043
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9c6765c52328a300800000000000000
+      internalID: 263499223333825690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LumberCamp_13
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 1028
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be0b735136abb4190800000000000000
+      internalID: -7977077380236201749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LumberCamp_14
+      rect:
+        serializedVersion: 2
+        x: 1264
+        y: 1026
+        width: 43
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b41c7036bad093450800000000000000
+      internalID: 6068897002610475339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LumberCamp_15
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 88
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc52a5e1c4d981d40800000000000000
+      internalID: 5555363090613806541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LumberCamp_16
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 66
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c656e3e95be1e52b0800000000000000
+      internalID: -5593999921754774164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LumberCamp_17
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 64
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62295cd74cb96d130800000000000000
+      internalID: 3591229021100544550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LumberCamp_18
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 19
+        width: 13
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 518c91d795b78b810800000000000000
+      internalID: 1781309276906178581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LumberCamp_19
+      rect:
+        serializedVersion: 2
+        x: 772
+        y: 21
+        width: 23
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcbe89527d9bde780800000000000000
+      internalID: -8652054975408968755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      LumberCamp_0: 4750005657245273193
+      LumberCamp_1: -3277495281167744763
+      LumberCamp_10: 7322942489616405673
+      LumberCamp_11: 8258857348699967739
+      LumberCamp_12: 263499223333825690
+      LumberCamp_13: -7977077380236201749
+      LumberCamp_14: 6068897002610475339
+      LumberCamp_15: 5555363090613806541
+      LumberCamp_16: -5593999921754774164
+      LumberCamp_17: 3591229021100544550
+      LumberCamp_18: 1781309276906178581
+      LumberCamp_19: -8652054975408968755
+      LumberCamp_2: 3865132784250113124
+      LumberCamp_3: -1951515546298493195
+      LumberCamp_4: 8851184642071668837
+      LumberCamp_5: -4139541926768790018
+      LumberCamp_6: -5341259109835465607
+      LumberCamp_7: -2609066171632203770
+      LumberCamp_8: -2326655729842646272
+      LumberCamp_9: -3945328283682799007
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

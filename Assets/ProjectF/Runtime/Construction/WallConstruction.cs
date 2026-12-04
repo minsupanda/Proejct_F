@@ -6,10 +6,10 @@ using UnityEngine;
 
 namespace ProjectF.Construction
 {
-    public enum PlacementResult { Available, Unavailable, OutsideTerritory, Occupied, InsufficientWood }
+    public enum PlacementResult { Available, Unavailable, OutsideTerritory, Occupied, InsufficientWood, NoResource }
     public enum DemolitionResult { Available, Unavailable, NoWall, RefundOverflow }
     public enum RepairResult { Available, Unavailable, NoWall, AlreadyHealthy, InsufficientWood }
-    internal enum BuildingKind { Wall, Farm, House }
+    internal enum BuildingKind { Wall, Farm, House, Lumber }
 
     /// <summary>Owns placement rules and spending. Input and preview are separate.</summary>
     public sealed class WallConstruction : MonoBehaviour
@@ -24,14 +24,19 @@ namespace ProjectF.Construction
         [SerializeField] private WallStructure housePrefab;
         [SerializeField] private EstatePopulation population;
         [SerializeField] private EstateLabor labor;
+        [SerializeField] private WallStructure lumberPrefab;
+        [SerializeField] private LumberSettings lumberSettings;
+        [SerializeField] private WoodResourceNode[] lumberSources = Array.Empty<WoodResourceNode>();
         [SerializeField] private Transform structures;
         private readonly Collider2D[] overlaps = new Collider2D[16];
         private readonly ContactFilter2D filter = new ContactFilter2D { useTriggers = false };
         private Vector2 footprint;
         private Vector2 farmFootprint;
         private Vector2 houseFootprint;
+        private Vector2 lumberFootprint;
         private bool initialized, placing;
         public event Action Changed;
+        public event Action ForestChanged;
         public ConstructionSettings Settings => settings;
         public Vector2 Footprint => footprint;
         public FarmSettings FarmSettings => farmSettings;
@@ -42,17 +47,36 @@ namespace ProjectF.Construction
         public Vector2 HouseFootprint => houseFootprint;
         public bool HasHouseConfiguration => initialized && housePrefab != null && PopulationSettings != null && houseFootprint.x > 0;
         public bool CanAffordHouse => HasHouseConfiguration && stockpile != null && stockpile.Wood >= PopulationSettings.HouseWoodCost;
+        public LumberSettings LumberSettings => lumberSettings;
+        public Vector2 LumberFootprint => lumberFootprint;
+        public bool HasLumberConfiguration => initialized && lumberPrefab != null && lumberSettings != null && lumberFootprint.x > 0;
+        public bool CanAffordLumber => HasLumberConfiguration && stockpile != null && stockpile.Wood >= lumberSettings.WoodCost;
+        public int RemainingForestWood
+        {
+            get
+            {
+                long total = 0;
+                foreach (var tree in lumberSources) if (tree != null && tree.IsAvailable) total += tree.Remaining;
+                return (int)Math.Min(int.MaxValue, total);
+            }
+        }
         public bool CanConstruct => initialized && isActiveAndEnabled && stockpile != null && stockpile.isActiveAndEnabled
             && Time.timeScale > 0 && invasion != null && invasion.isActiveAndEnabled && invasion.State == InvasionState.Ready;
         public bool CanAfford => stockpile != null && settings != null && stockpile.Wood >= settings.WallWoodCost;
 
-        private void OnEnable() { if (invasion != null) invasion.Changed += OnInvasionChanged; }
+        private void OnEnable()
+        {
+            if (invasion != null) invasion.Changed += OnInvasionChanged;
+            foreach (var tree in lumberSources) if (tree != null) tree.Changed += OnForestChanged;
+        }
         private void OnDisable()
         {
             if (invasion != null) invasion.Changed -= OnInvasionChanged;
+            foreach (var tree in lumberSources) if (tree != null) tree.Changed -= OnForestChanged;
             Changed?.Invoke();
         }
         private void OnInvasionChanged() => Changed?.Invoke();
+        private void OnForestChanged() => ForestChanged?.Invoke();
         private void Start()
         {
             if (settings == null || stockpile == null || invasion == null || navigation == null || structures == null
@@ -96,6 +120,17 @@ namespace ProjectF.Construction
                 if (houseFootprint.x <= 0 || houseFootprint.y <= 0)
                 { Debug.LogError("House footprint must be positive.", this); enabled = false; return; }
             }
+            if (lumberPrefab != null || lumberSettings != null)
+            {
+                var lumberShape = lumberPrefab != null ? lumberPrefab.GetComponent<BoxCollider2D>() : null;
+                if (lumberSettings == null || lumberShape == null || lumberPrefab.gameObject.activeSelf || labor == null
+                    || lumberPrefab.GetComponent<LumberProduction>() == null || lumberPrefab.GetComponent<ProductionWorkplace>() == null
+                    || lumberShape.isTrigger || lumberShape.offset != Vector2.zero)
+                { Debug.LogError("Lumber construction requires settings, labor and an inactive staffed prefab with a centered solid collider.", this); enabled = false; return; }
+                lumberFootprint = Vector2.Scale(lumberShape.size, lumberPrefab.transform.localScale);
+                if (lumberFootprint.x <= 0 || lumberFootprint.y <= 0)
+                { Debug.LogError("Lumber footprint must be positive.", this); enabled = false; return; }
+            }
             initialized = true;
             Changed?.Invoke();
         }
@@ -112,6 +147,14 @@ namespace ProjectF.Construction
         {
             if (!HasHouseConfiguration || !population.isActiveAndEnabled) { snapped = requested; return PlacementResult.Unavailable; }
             return ValidateStructure(requested, houseFootprint, PopulationSettings.HouseWoodCost, out snapped);
+        }
+        public PlacementResult ValidateLumber(Vector2 requested, out Vector2 snapped)
+        {
+            if (!HasLumberConfiguration) { snapped = requested; return PlacementResult.Unavailable; }
+            var result = ValidateStructure(requested, lumberFootprint, lumberSettings.WoodCost, out snapped);
+            if (result != PlacementResult.Available) return result;
+            return LumberProduction.FindSource(lumberSources, snapped, lumberSettings.GatheringRadius) != null
+                ? PlacementResult.Available : PlacementResult.NoResource;
         }
         private PlacementResult ValidateStructure(Vector2 requested, Vector2 size, int cost, out Vector2 snapped)
         {
@@ -136,25 +179,49 @@ namespace ProjectF.Construction
             => TryBuildStructure(requested, BuildingKind.Farm);
         public PlacementResult TryBuildHouse(Vector2 requested)
             => TryBuildStructure(requested, BuildingKind.House);
+        public PlacementResult TryBuildLumber(Vector2 requested)
+            => TryBuildStructure(requested, BuildingKind.Lumber);
         private PlacementResult TryBuildStructure(Vector2 requested, BuildingKind kind)
         {
-            bool farm = kind == BuildingKind.Farm, house = kind == BuildingKind.House;
             Vector2 position;
-            var result = house ? ValidateHouse(requested, out position)
-                : farm ? ValidateFarm(requested, out position) : Validate(requested, out position);
+            PlacementResult result;
+            WallStructure prefab;
+            int cost;
+            switch (kind)
+            {
+                case BuildingKind.Farm:
+                    result = ValidateFarm(requested, out position);
+                    prefab = farmPrefab;
+                    cost = farmSettings != null ? farmSettings.WoodCost : 0;
+                    break;
+                case BuildingKind.House:
+                    result = ValidateHouse(requested, out position);
+                    prefab = housePrefab;
+                    cost = PopulationSettings != null ? PopulationSettings.HouseWoodCost : 0;
+                    break;
+                case BuildingKind.Lumber:
+                    result = ValidateLumber(requested, out position);
+                    prefab = lumberPrefab;
+                    cost = lumberSettings != null ? lumberSettings.WoodCost : 0;
+                    break;
+                default:
+                    result = Validate(requested, out position);
+                    prefab = wallPrefab;
+                    cost = settings != null ? settings.WallWoodCost : 0;
+                    break;
+            }
             if (result != PlacementResult.Available) return result;
             placing = true;
             try
             {
-                var prefab = house ? housePrefab : farm ? farmPrefab : wallPrefab;
                 var wall = Instantiate(prefab, new Vector3(position.x, position.y, 0), Quaternion.identity, structures);
-                int cost = house ? PopulationSettings.HouseWoodCost : farm ? farmSettings.WoodCost : settings.WallWoodCost;
                 // Keep the refund agreed at purchase, even if designers later change the settings.
                 wall.Initialize(navigation, this, settings.GetDemolitionRefund(cost), cost);
-                if (farm) wall.GetComponent<FarmProduction>().Initialize(stockpile, invasion, farmSettings);
+                if (kind == BuildingKind.Farm) wall.GetComponent<FarmProduction>().Initialize(stockpile, invasion, farmSettings);
+                if (kind == BuildingKind.Lumber) wall.GetComponent<LumberProduction>().Initialize(stockpile, invasion, lumberSettings, lumberSources);
                 var workplace = wall.GetComponent<ProductionWorkplace>();
                 if (workplace != null) workplace.Initialize(labor);
-                if (house) wall.GetComponent<HouseBuilding>().Initialize(population, PopulationSettings.ResidentsPerHouse);
+                if (kind == BuildingKind.House) wall.GetComponent<HouseBuilding>().Initialize(population, PopulationSettings.ResidentsPerHouse);
                 if (!stockpile.TrySpendWood(cost, () => wall.gameObject.SetActive(true)))
                 {
                     Destroy(wall.gameObject);
