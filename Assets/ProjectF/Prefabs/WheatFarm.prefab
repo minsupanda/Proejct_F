@@ -104,6 +104,7 @@ GameObject:
   - component: {fileID: 1927404170968030218}
   - component: {fileID: 659037392882623574}
   - component: {fileID: 482381257003337826}
+  - component: {fileID: 8938047432960674177}
   m_Layer: 0
   m_Name: WheatFarm
   m_TagString: Untagged
@@ -211,6 +212,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: ProjectF.Runtime::ProjectF.Construction.WallHealthView
   healthFill: {fileID: 5362610225942197010}
+--- !u!114 &8938047432960674177
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2566325941480770686}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4794480bc7c9e9f4eafff4d1a42878ac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ProjectF.Runtime::ProjectF.Economy.ProductionWorkplace
 --- !u!1 &3351588135888306036
 GameObject:
   m_ObjectHideFlags: 0

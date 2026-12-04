@@ -40,7 +40,7 @@ namespace ProjectF.Economy
                 : stockpile.Food < settings.ArrivalFood ? "Arrival needs " + settings.ArrivalFood + " food"
                 : "Next arrival: " + seconds + "s / " + settings.ArrivalFood + "F";
             status.text = "POPULATION " + population.TotalResidents + " / " + population.HousingCapacity
-                + "\nCIVILIANS " + population.AvailableCivilians + " / TRAINING " + population.ReservedCivilians
+                + "\nIDLE " + population.AvailableCivilians + " / TRAIN " + population.ReservedCivilians + " / WORK " + population.AssignedWorkers
                 + "\nHOUSE +" + settings.ResidentsPerHouse + " CAPACITY\n" + hint;
         }
     }

@@ -5,6 +5,7 @@ Unity 6000.6.0f1 / 2D 전략 게임 프로토타입.
 ## 지금 확인할 기능
 
 Unity 상단 **Project F → Open Gameplay → Play**.
+농장을 지으면 유휴 주민 1명을 자동으로 노동에 배치합니다. **WORKERS → RELEASE -1**로 해제하면 생산을 멈추고 주민을 병사 모집에 사용할 수 있습니다. **ASSIGN +1**로 다시 배치하면 남은 수확 시간부터 생산합니다. **HOUSING**의 IDLE / TRAIN / WORK는 유휴·훈련 예약·생산 노동 인원입니다.
 오른쪽 **HOUSING → BUILD HOUSE**로 목재 35를 사용해 주거 4칸을 늘립니다. 준비 중 빈 주거와 식량이 있으면 20초마다 식량 2로 주민 1명이 입주합니다. **FOOD** 탭으로 농장 화면에 돌아갑니다. 초기 주민은 8명이며 병사 훈련마다 1명을 예약하고, 배치 시 병사로 전환합니다. 훈련 취소는 주민 예약도 돌려줍니다.
 **BUILD FARM** → 빈 땅 클릭으로 목재 30을 소비해 농장을 짓습니다. 준비 단계에서 농장마다 8초에 식량 4를 생산하며 저장 상한은 200입니다. 침공·일시정지는 생산 시간을 보관합니다. **REMOVE BUILDING / REPAIR BUILDING**으로 농장과 방어벽을 철거·수리할 수 있습니다.
 영주가 살아 있는 상태로 침공을 격퇴하면 성장 포인트 1개를 받습니다. 오른쪽 위 **MARTIAL**(영주 공격력 +2) 또는 **LEADERSHIP**(병력 상한 +1)에 1포인트씩 투자하세요. 준비·격퇴 상태에서 가능하며 다음 차수까지 유지됩니다.
@@ -31,6 +32,7 @@ Unity 상단 **Project F → Open Gameplay → Play**.
 기본 **3차 침공(3명 → 4명 → 5명)**을 모두 막거나 패배하면 **RESTART**로 처음부터 다시 시작합니다.
 
 - [방어전 병력 보급 사용법과 검증](Docs/Features/ArmySupply.md)
+- [주민의 농장 노동 배치 사용법과 검증](Docs/Features/ProductionLabor.md)
 - [주택 건설·인구·주민 징집 사용법과 검증](Docs/Features/HousingPopulation.md)
 - [병력 충원 식량 비용·환불 사용법과 검증](Docs/Features/RecruitmentFood.md)
 - [농장 건설·식량 생산 사용법과 검증](Docs/Features/FarmProduction.md)

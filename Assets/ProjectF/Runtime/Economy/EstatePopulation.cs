@@ -21,7 +21,8 @@ namespace ProjectF.Economy
         public PopulationSettings Settings => settings;
         public int Civilians { get; private set; }
         public int ReservedCivilians { get; private set; }
-        public int AvailableCivilians => Civilians - ReservedCivilians;
+        public int AssignedWorkers { get; private set; }
+        public int AvailableCivilians => Civilians - ReservedCivilians - AssignedWorkers;
         public int Army => invasion != null ? invasion.DefenderCount : 0;
         public int TotalResidents => Civilians + Army;
         public int HousingCapacity => (int)Math.Min(int.MaxValue, (settings != null ? settings.BaseHousing : 0) + houseCapacity);
@@ -82,6 +83,16 @@ namespace ProjectF.Economy
             reservation.Pending = false; ReservedCivilians--;
             if (deployed) Civilians--;
         }
+        internal WorkerReservation ReserveWorker()
+        {
+            if (!CanReserveRecruit) return null;
+            AssignedWorkers++; return new WorkerReservation(this);
+        }
+        internal void ReleaseWorker(WorkerReservation reservation)
+        {
+            if (reservation == null || reservation.Owner != this || !reservation.Pending) return;
+            reservation.Pending = false; AssignedWorkers--;
+        }
         internal void RegisterHouse(HouseBuilding house, int capacity)
         {
             if (house == null || houses.ContainsKey(house)) return;
@@ -97,6 +108,12 @@ namespace ProjectF.Economy
     internal sealed class PopulationReservation
     {
         internal PopulationReservation(EstatePopulation owner) => Owner = owner;
+        internal EstatePopulation Owner { get; }
+        internal bool Pending { get; set; } = true;
+    }
+    internal sealed class WorkerReservation
+    {
+        internal WorkerReservation(EstatePopulation owner) => Owner = owner;
         internal EstatePopulation Owner { get; }
         internal bool Pending { get; set; } = true;
     }
