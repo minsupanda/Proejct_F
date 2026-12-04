@@ -13,10 +13,12 @@ namespace ProjectF.Economy
         private EstateStockpile stockpile;
         private PortalInvasion invasion;
         private WallStructure structure;
+        private ProductionWorkplace workplace;
         private Action commitHarvest;
         public FarmSettings Settings => settings;
         public float RemainingSeconds { get; private set; }
         public bool CanProduce => isActiveAndEnabled && settings != null && structure != null && structure.IsAlive
+            && (workplace == null || workplace.IsStaffed)
             && stockpile != null && stockpile.isActiveAndEnabled && invasion != null && invasion.isActiveAndEnabled
             && invasion.State == InvasionState.Ready && Time.timeScale > 0;
 
@@ -31,6 +33,7 @@ namespace ProjectF.Economy
         private void Awake()
         {
             structure = GetComponent<WallStructure>();
+            workplace = GetComponent<ProductionWorkplace>();
             commitHarvest = CompleteHarvest;
         }
         private void Update()

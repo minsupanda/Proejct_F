@@ -23,6 +23,7 @@ namespace ProjectF.Construction
         [SerializeField] private FarmSettings farmSettings;
         [SerializeField] private WallStructure housePrefab;
         [SerializeField] private EstatePopulation population;
+        [SerializeField] private EstateLabor labor;
         [SerializeField] private Transform structures;
         private readonly Collider2D[] overlaps = new Collider2D[16];
         private readonly ContactFilter2D filter = new ContactFilter2D { useTriggers = false };
@@ -79,6 +80,8 @@ namespace ProjectF.Construction
                     Debug.LogError("Farm construction requires settings and an inactive farm prefab with a centered solid collider.", this);
                     enabled = false; return;
                 }
+                if (farmPrefab.GetComponent<ProductionWorkplace>() != null && labor == null)
+                { Debug.LogError("Staffed farms require an estate labor reference.", this); enabled = false; return; }
                 farmFootprint = Vector2.Scale(farmShape.size, farmPrefab.transform.localScale);
                 if (farmFootprint.x <= 0 || farmFootprint.y <= 0)
                 { Debug.LogError("Farm footprint must be positive.", this); enabled = false; return; }
@@ -149,6 +152,8 @@ namespace ProjectF.Construction
                 // Keep the refund agreed at purchase, even if designers later change the settings.
                 wall.Initialize(navigation, this, settings.GetDemolitionRefund(cost), cost);
                 if (farm) wall.GetComponent<FarmProduction>().Initialize(stockpile, invasion, farmSettings);
+                var workplace = wall.GetComponent<ProductionWorkplace>();
+                if (workplace != null) workplace.Initialize(labor);
                 if (house) wall.GetComponent<HouseBuilding>().Initialize(population, PopulationSettings.ResidentsPerHouse);
                 if (!stockpile.TrySpendWood(cost, () => wall.gameObject.SetActive(true)))
                 {

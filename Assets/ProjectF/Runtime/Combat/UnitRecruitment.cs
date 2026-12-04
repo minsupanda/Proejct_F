@@ -44,6 +44,7 @@ namespace ProjectF.Combat
         public bool CanTrain => PreparationAvailable && !changingSlot && !IsTraining && stockpile.isActiveAndEnabled
             && AlliedCount < MaximumAllies && HasCivilian && stockpile.CanPay(settings.WoodCost, settings.FoodCost);
         public bool HasCivilian => population == null || population.CanReserveRecruit;
+        public int CivilianCost => population != null ? 1 : 0;
         public bool HasWood => stockpile != null && settings != null && stockpile.Wood >= settings.WoodCost;
         public bool HasFood => stockpile != null && settings != null && stockpile.Food >= settings.FoodCost;
         public int CancellationRefund => IsTraining && payment != null ? payment.Wood : 0;

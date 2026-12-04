@@ -8,6 +8,7 @@ namespace ProjectF.Economy
         [SerializeField] private EstateStockpile stockpile;
         [SerializeField] private WallConstruction construction;
         [SerializeField] private WallPlacementController placement;
+        [SerializeField] private EstateLabor labor;
         [SerializeField] private UnityEngine.UI.Text status;
         [SerializeField] private UnityEngine.UI.Text buttonLabel;
         [SerializeField] private UnityEngine.UI.Button button;
@@ -17,6 +18,7 @@ namespace ProjectF.Economy
             stockpile.Changed += Refresh;
             construction.Changed += Refresh;
             placement.Changed += Refresh;
+            if (labor != null) labor.Changed += Refresh;
             button.onClick.AddListener(placement.ToggleFarm);
             Refresh();
         }
@@ -25,6 +27,7 @@ namespace ProjectF.Economy
             stockpile.Changed -= Refresh;
             construction.Changed -= Refresh;
             placement.Changed -= Refresh;
+            if (labor != null) labor.Changed -= Refresh;
             button.onClick.RemoveListener(placement.ToggleFarm);
         }
         private void Update() { if (lastCanConstruct != construction.CanConstruct) Refresh(); }
@@ -39,6 +42,8 @@ namespace ProjectF.Economy
                 : "Build farms to produce food";
             if (stockpile.ReservedFoodCapacity > 0)
                 hint = "Refund space held: " + stockpile.ReservedFoodCapacity;
+            else if (labor != null && labor.StaffedCount < labor.WorkplaceCount)
+                hint = "Needs staff / WORKERS tab";
             status.text = "FOOD " + stockpile.Food + " / " + stockpile.FoodCapacity
                 + "\nFARM " + settings.WoodCost + " WOOD / +" + settings.FoodPerHarvest + " FOOD / " + settings.HarvestSeconds.ToString("0.#") + "s"
                 + "\n" + hint;
