@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e3f45ccc16b4f74699cc226c5c05c1c, type: 3}
+  m_Name: LumberSettings
+  m_EditorClassIdentifier: ProjectF.Runtime::ProjectF.Economy.LumberSettings
+  woodCost: 35
+  cycleSeconds: 4
+  woodPerCycle: 5
+  gatheringRadius: 6

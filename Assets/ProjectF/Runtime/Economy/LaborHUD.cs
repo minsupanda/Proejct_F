@@ -25,10 +25,10 @@ namespace ProjectF.Economy
         {
             lastCanManage = labor.CanManage;
             assignButton.interactable = labor.CanAssign; releaseButton.interactable = labor.CanRelease;
-            status.text = "FARM STAFF " + labor.StaffedCount + " / " + labor.WorkplaceCount
+            status.text = "PRODUCTION STAFF " + labor.StaffedCount + " / " + labor.WorkplaceCount
                 + "\nIDLE CIVILIANS " + labor.Population.AvailableCivilians
-                + "\n1 worker per farm"
-                + "\n" + (!lastCanManage ? "Manage during preparation" : labor.WorkplaceCount == 0 ? "Build a farm to assign workers" : "Assign oldest / release newest");
+                + "\n1 worker per farm or lumber camp"
+                + "\n" + (!lastCanManage ? "Manage during preparation" : labor.WorkplaceCount == 0 ? "Build a farm or lumber camp" : "Assign oldest / release newest");
         }
     }
 }

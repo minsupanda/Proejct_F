@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace ProjectF.Construction
 {
-    public enum ConstructionMode { None, Build, Demolish, Repair, Farm, House }
+    public enum ConstructionMode { None, Build, Demolish, Repair, Farm, House, Lumber }
     [DefaultExecutionOrder(-10)]
     public sealed class WallPlacementController : MonoBehaviour
     {
@@ -22,7 +22,8 @@ namespace ProjectF.Construction
         private int lastTargetHealth, lastTargetRefund;
         public event Action Changed;
         public ConstructionMode Mode { get; private set; }
-        public bool IsPlacing => Mode == ConstructionMode.Build || IsPlacingFarm || IsPlacingHouse;
+        public bool IsPlacing => Mode == ConstructionMode.Build || IsPlacingFarm || IsPlacingHouse || IsPlacingLumber;
+        public bool IsPlacingLumber => Mode == ConstructionMode.Lumber;
         public bool IsPlacingFarm => Mode == ConstructionMode.Farm;
         public bool IsPlacingHouse => Mode == ConstructionMode.House;
         public bool IsDemolishing => Mode == ConstructionMode.Demolish;
@@ -68,6 +69,12 @@ namespace ProjectF.Construction
             if (IsPlacingHouse) { Cancel(); return; }
             if (!isActiveAndEnabled || !construction.CanConstruct || !construction.CanAffordHouse) return;
             BeginMode(ConstructionMode.House);
+        }
+        public void ToggleLumber()
+        {
+            if (IsPlacingLumber) { Cancel(); return; }
+            if (!isActiveAndEnabled || !construction.CanConstruct || !construction.CanAffordLumber) return;
+            BeginMode(ConstructionMode.Lumber);
         }
         public void ToggleRepair()
         {
@@ -127,19 +134,20 @@ namespace ProjectF.Construction
                 nextPreviewCheck = Time.time + .1f;
                 SetResult(ValidatePlacement(cell));
                 preview.transform.position = new Vector3(cell.x, cell.y, -.4f);
-                Vector2 size = IsPlacingHouse ? construction.HouseFootprint : IsPlacingFarm ? construction.FarmFootprint : construction.Footprint;
+                Vector2 size = IsPlacingLumber ? construction.LumberFootprint : IsPlacingHouse ? construction.HouseFootprint : IsPlacingFarm ? construction.FarmFootprint : construction.Footprint;
                 preview.transform.localScale = new Vector3(size.x, size.y, 1);
                 preview.enabled = true;
             }
             if (input.SelectPressed)
             {
                 // Revalidate at the click, even when the preview is still green from a prior tick.
-                var result = IsPlacingHouse ? construction.TryBuildHouse(cell)
+                var result = IsPlacingLumber ? construction.TryBuildLumber(cell) : IsPlacingHouse ? construction.TryBuildHouse(cell)
                     : IsPlacingFarm ? construction.TryBuildFarm(cell) : construction.TryBuild(cell);
                 SetResult(result == PlacementResult.Available ? ValidatePlacement(cell) : result);
             }
         }
-        private PlacementResult ValidatePlacement(Vector2 cell) => IsPlacingHouse ? construction.ValidateHouse(cell, out _)
+        private PlacementResult ValidatePlacement(Vector2 cell) => IsPlacingLumber ? construction.ValidateLumber(cell, out _)
+            : IsPlacingHouse ? construction.ValidateHouse(cell, out _)
             : IsPlacingFarm ? construction.ValidateFarm(cell, out _) : construction.Validate(cell, out _);
         private void UpdateDemolition()
         {

@@ -19,6 +19,13 @@ namespace ProjectF.Economy
         }
         public bool CanAssign => CanManage && population.AvailableCivilians > 0 && StaffedCount < WorkplaceCount;
         public bool CanRelease => CanManage && StaffedCount > 0;
+        public int Count(ProductionKind kind, bool staffedOnly = false)
+        {
+            int count = 0;
+            foreach (var workplace in workplaces)
+                if (workplace != null && workplace.Kind == kind && (!staffedOnly || workplace.HasWorker)) count++;
+            return count;
+        }
         private void Awake()
         {
             if (population != null) return;

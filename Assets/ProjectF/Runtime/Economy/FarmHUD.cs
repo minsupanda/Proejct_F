@@ -42,7 +42,7 @@ namespace ProjectF.Economy
                 : "Build farms to produce food";
             if (stockpile.ReservedFoodCapacity > 0)
                 hint = "Refund space held: " + stockpile.ReservedFoodCapacity;
-            else if (labor != null && labor.StaffedCount < labor.WorkplaceCount)
+            else if (labor != null && labor.Count(ProductionKind.Farm, true) < labor.Count(ProductionKind.Farm))
                 hint = "Needs staff / WORKERS tab";
             status.text = "FOOD " + stockpile.Food + " / " + stockpile.FoodCapacity
                 + "\nFARM " + settings.WoodCost + " WOOD / +" + settings.FoodPerHarvest + " FOOD / " + settings.HarvestSeconds.ToString("0.#") + "s"

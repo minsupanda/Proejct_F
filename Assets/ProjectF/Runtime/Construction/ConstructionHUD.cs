@@ -77,11 +77,13 @@ namespace ProjectF.Construction
                     case PlacementResult.OutsideTerritory: hint = "Outside estate boundary"; break;
                     case PlacementResult.Occupied: hint = "Blocked by a unit, wall or terrain"; break;
                     case PlacementResult.InsufficientWood: hint = "Not enough wood"; break;
+                    case PlacementResult.NoResource: hint = "Needs a tree within lumber range"; break;
                     default: hint = "Construction unavailable"; break;
                 }
             }
             else if (!construction.CanAfford) hint = "Not enough wood";
-            string item = placement.IsPlacingHouse ? "HOUSE " + construction.PopulationSettings.HouseWoodCost
+            string item = placement.IsPlacingLumber ? "LUMBER " + construction.LumberSettings.WoodCost
+                : placement.IsPlacingHouse ? "HOUSE " + construction.PopulationSettings.HouseWoodCost
                 : placement.IsPlacingFarm ? "FARM " + construction.FarmSettings.WoodCost : "WALL " + construction.Settings.WallWoodCost;
             status.text = "WOOD " + stockpile.Wood + "  /  " + item + "  /  " + hint;
         }
