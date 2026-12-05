@@ -51,6 +51,42 @@ namespace ProjectF.Editor
             Undo.CollapseUndoOperations(group); EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene); AssetDatabase.SaveAssets();
         }
+        [MenuItem("Project F/Setup/Add Lord Governance")]
+        public static void ConfigureGovernance()
+        {
+            var scene = SceneManager.GetActiveScene();
+            if (EditorApplication.isPlayingOrWillChangePlaymode || scene.path != CombatSceneSetup.ScenePath || scene.isDirty)
+                throw new InvalidOperationException("Open and save BasicCombat and stop Play before adding governance.");
+            var hud = Object.FindAnyObjectByType<LordGrowthHUD>();
+            var labor = Object.FindAnyObjectByType<ProjectF.Economy.EstateLabor>();
+            var growth = Object.FindAnyObjectByType<LordGrowth>();
+            if (hud == null || labor == null || growth == null)
+                throw new InvalidOperationException("Lord growth and estate labor must be installed first.");
+            if (new SerializedObject(hud).FindProperty("governanceButton").objectReferenceValue != null) return;
+
+            Undo.IncrementCurrentGroup();
+            int group = Undo.GetCurrentGroup();
+            var status = (RectTransform)hud.transform.Find("Status");
+            Undo.RecordObject(status, "Resize lord growth status");
+            status.anchoredPosition = new Vector2(12, -4);
+            status.sizeDelta = new Vector2(236, 52);
+            var governance = Button("Governance", hud.transform, -132, "GOVERNANCE 0/3 / YIELD +1");
+            Undo.RegisterCreatedObjectUndo(governance.gameObject, "Add governance button");
+            string[] names = { "Martial", "Leadership", "Governance" };
+            for (int i = 0; i < names.Length; i++)
+            {
+                var rect = (RectTransform)hud.transform.Find(names[i]);
+                Undo.RecordObject(rect, "Arrange growth choices");
+                rect.anchoredPosition = new Vector2(12, -59 - i * 36);
+            }
+            Ref(hud, "governanceButton", governance);
+            Ref(hud, "governanceLabel", governance.GetComponentInChildren<UnityEngine.UI.Text>());
+            Ref(labor, "lordGrowth", growth);
+            Undo.CollapseUndoOperations(group);
+            Undo.FlushUndoRecordObjects();
+            EditorSceneManager.MarkSceneDirty(scene);
+            EditorSceneManager.SaveScene(scene);
+        }
         private static RectTransform Rect(string name, Transform parent, Vector2 anchor, Vector2 position, Vector2 size)
         {
             var rect = new GameObject(name, typeof(RectTransform)).GetComponent<RectTransform>();

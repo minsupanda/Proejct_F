@@ -35,17 +35,18 @@ namespace ProjectF.Economy
         {
             lastCanConstruct = construction.CanConstruct;
             var settings = construction.FarmSettings;
+            int foodPerHarvest = settings.FoodPerHarvest + (labor != null ? labor.HarvestBonus : 0);
             button.interactable = placement.IsPlacingFarm || (lastCanConstruct && construction.CanAffordFarm);
             buttonLabel.text = placement.IsPlacingFarm ? "CANCEL FARM" : "BUILD FARM";
             string hint = !lastCanConstruct ? "Harvest during preparation"
-                : !stockpile.CanAddFood(settings.FoodPerHarvest) ? "Storage full / harvest held"
+                : !stockpile.CanAddFood(foodPerHarvest) ? "Storage full / harvest held"
                 : "Build farms to produce food";
             if (stockpile.ReservedFoodCapacity > 0)
                 hint = "Refund space held: " + stockpile.ReservedFoodCapacity;
             else if (labor != null && labor.Count(ProductionKind.Farm, true) < labor.Count(ProductionKind.Farm))
                 hint = "Needs staff / WORKERS tab";
             status.text = "FOOD " + stockpile.Food + " / " + stockpile.FoodCapacity
-                + "\nFARM " + settings.WoodCost + " WOOD / +" + settings.FoodPerHarvest + " FOOD / " + settings.HarvestSeconds.ToString("0.#") + "s"
+                + "\nFARM " + settings.WoodCost + " WOOD / +" + foodPerHarvest + " FOOD / " + settings.HarvestSeconds.ToString("0.#") + "s"
                 + "\n" + hint;
         }
     }

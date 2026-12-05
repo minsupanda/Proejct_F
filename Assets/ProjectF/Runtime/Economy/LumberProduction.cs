@@ -50,7 +50,7 @@ namespace ProjectF.Economy
                 Target = FindSource(sources, position, settings.GatheringRadius);
                 if (Target == null) return;
             }
-            int amount = Mathf.Min(settings.WoodPerCycle, Target.Remaining);
+            int amount = Mathf.Min(settings.WoodPerCycle + workplace.HarvestBonus, Target.Remaining);
             if (!stockpile.CanAddWood(amount)) return;
             RemainingSeconds = Mathf.Max(0, RemainingSeconds - Time.deltaTime);
             if (RemainingSeconds > 0) return;

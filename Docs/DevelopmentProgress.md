@@ -43,7 +43,9 @@
 | 방어전 병력 보급·식량 부족 공격력 | main 병합 `4d4cb00`, 전체 323개·실제 실행·Windows 빌드 통과 | [ArmySupply](Features/ArmySupply.md) |
 | 주택 건설·인구·주민 징집 | main 병합 `f0b33bd`, 전체 339개·실제 실행·Windows 빌드 통과 | [HousingPopulation](Features/HousingPopulation.md) |
 | 주민의 농장 노동 배치 | main 병합 `5bb716f`, 전체 352개·실제 실행·Windows 빌드 통과 | [ProductionLabor](Features/ProductionLabor.md) |
-| 벌목소 건설·유한 목재 생산 | 전체 367개·실제 실행·Windows 빌드 통과 | [LumberCamp](Features/LumberCamp.md) |
+| 벌목소 건설·유한 목재 생산 | main 병합 `81c6dee`, 전체 367개·실제 실행·Windows 빌드 통과 | [LumberCamp](Features/LumberCamp.md) |
+
+시설별 노동 배치는 main `56e6a04`에 병합했습니다. 전체 369개 검사와 Windows 실행을 확인했습니다. [시설별 배치](Features/ProductionLabor.md)
 
 추가 생산 시설·이동하는 일꾼·운반·공성 장비·작업자 수리, 영웅·병종·지휘력, 캠페인 침공 일정·포탈 성장, 정찰·지도, 외교·작위 등은 기획 단계입니다.
 

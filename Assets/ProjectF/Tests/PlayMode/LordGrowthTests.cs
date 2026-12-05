@@ -73,6 +73,46 @@ namespace ProjectF.Tests
             InputSystem.QueueStateEvent(mouse,new MouseState{position=point}); yield return null; yield return null;
         }
         [UnityTest]
+        public IEnumerator GovernancePointIncreasesRealHarvestsForExistingAndNewBuildings()
+        {
+            var construction = Object.FindAnyObjectByType<ProjectF.Construction.WallConstruction>();
+            var stock = Object.FindAnyObjectByType<ProjectF.Economy.EstateStockpile>();
+            Assert.That(growth.TryUpgrade(LordDiscipline.Governance), Is.False);
+            Assert.That(construction.TryBuildFarm(new Vector2(-1, 0)), Is.EqualTo(ProjectF.Construction.PlacementResult.Available));
+            yield return Win();
+            var hud = Object.FindAnyObjectByType<LordGrowthHUD>();
+            yield return Click(hud.transform.Find("Governance"));
+            Assert.That(growth.GovernanceRank, Is.EqualTo(1));
+            Assert.That(growth.Points, Is.Zero);
+            Assert.That(invasion.PrepareNextWave(), Is.True);
+            Assert.That(construction.TryBuildLumber(new Vector2(-1, 3)), Is.EqualTo(ProjectF.Construction.PlacementResult.Available));
+            int wood = stock.Wood;
+            int food = stock.Food;
+            int forest = construction.RemainingForestWood;
+            yield return Until(() => stock.Wood > wood, 8);
+            Assert.That(stock.Wood - wood, Is.EqualTo(6));
+            Assert.That(forest - construction.RemainingForestWood, Is.EqualTo(6));
+            yield return Until(() => stock.Food > food, 10);
+            Assert.That(stock.Food - food, Is.EqualTo(5));
+            Assert.That(construction.FarmSettings.FoodPerHarvest, Is.EqualTo(4));
+            Assert.That(construction.LumberSettings.WoodPerCycle, Is.EqualTo(5));
+        }
+
+        [UnityTest]
+        public IEnumerator GovernanceObeysRankLimitAndResetsOnRestart()
+        {
+            Set(growthSettings, "pointsPerVictory", 2);
+            Set(growthSettings, "maximumRank", 1);
+            yield return Win();
+            Assert.That(growth.TryUpgrade(LordDiscipline.Governance), Is.True);
+            Assert.That(growth.TryUpgrade(LordDiscipline.Governance), Is.False);
+            Assert.That(growth.Points, Is.EqualTo(1));
+            yield return SceneManager.LoadSceneAsync("BasicCombat");
+            yield return null;
+            Assert.That(Object.FindAnyObjectByType<LordGrowth>().HarvestBonus, Is.Zero);
+        }
+
+        [UnityTest]
         public IEnumerator OnlyLordStartsWithGrowthAndNoFreeUpgrades()
         {
             Assert.That(Object.FindObjectsByType<LordGrowth>().Length,Is.EqualTo(1));

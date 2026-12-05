@@ -40,7 +40,11 @@ namespace ProjectF.Economy
         {
             if (!CanProduce) return;
             RemainingSeconds = Mathf.Max(0, RemainingSeconds - Time.deltaTime);
-            if (RemainingSeconds == 0) stockpile.TryAddFood(settings.FoodPerHarvest, commitHarvest);
+            if (RemainingSeconds == 0)
+            {
+                int yield = settings.FoodPerHarvest + (workplace != null ? workplace.HarvestBonus : 0);
+                stockpile.TryAddFood(yield, commitHarvest);
+            }
         }
         // Reset before resource observers run, including observers which disable this farm.
         private void CompleteHarvest() => RemainingSeconds = settings.HarvestSeconds;

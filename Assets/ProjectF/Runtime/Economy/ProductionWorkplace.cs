@@ -14,6 +14,7 @@ namespace ProjectF.Economy
         private WorkerReservation worker;
         private bool changing;
         public ProductionKind Kind => kind;
+        public int HarvestBonus => labor != null ? labor.HarvestBonus : 0;
         public bool HasWorker => worker != null && worker.Pending;
         public bool IsStaffed => HasWorker && isActiveAndEnabled && labor != null && labor.isActiveAndEnabled
             && labor.Population != null && labor.Population.isActiveAndEnabled;
