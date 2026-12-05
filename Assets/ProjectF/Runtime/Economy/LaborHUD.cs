@@ -9,26 +9,50 @@ namespace ProjectF.Economy
         [SerializeField] private Text status;
         [SerializeField] private Button assignButton;
         [SerializeField] private Button releaseButton;
+        [SerializeField] private Button filterButton;
+        [SerializeField] private Text filterLabel;
+        private ProductionKind? filter;
         private bool lastCanManage;
         private void OnEnable()
         {
-            labor.Changed += Refresh; assignButton.onClick.AddListener(Assign); releaseButton.onClick.AddListener(Release); Refresh();
+            labor.Changed += Refresh; assignButton.onClick.AddListener(Assign); releaseButton.onClick.AddListener(Release);
+            if (filterButton != null) filterButton.onClick.AddListener(ChangeFilter);
+            Refresh();
         }
         private void OnDisable()
         {
             labor.Changed -= Refresh; assignButton.onClick.RemoveListener(Assign); releaseButton.onClick.RemoveListener(Release);
+            if (filterButton != null) filterButton.onClick.RemoveListener(ChangeFilter);
         }
         private void Update() { if (lastCanManage != labor.CanManage) Refresh(); }
-        private void Assign() => labor.TryAssignNext();
-        private void Release() => labor.TryReleaseLast();
+        private void Assign() => labor.TryAssignNext(filter);
+        private void Release() => labor.TryReleaseLast(filter);
+        private void ChangeFilter()
+        {
+            filter = filter switch
+            {
+                null => ProductionKind.Farm,
+                ProductionKind.Farm => ProductionKind.Lumber,
+                _ => null
+            };
+            Refresh();
+        }
         private void Refresh()
         {
             lastCanManage = labor.CanManage;
-            assignButton.interactable = labor.CanAssign; releaseButton.interactable = labor.CanRelease;
-            status.text = "PRODUCTION STAFF " + labor.StaffedCount + " / " + labor.WorkplaceCount
-                + "\nIDLE CIVILIANS " + labor.Population.AvailableCivilians
-                + "\n1 worker per farm or lumber camp"
-                + "\n" + (!lastCanManage ? "Manage during preparation" : labor.WorkplaceCount == 0 ? "Build a farm or lumber camp" : "Assign oldest / release newest");
+            assignButton.interactable = labor.CanAssignTo(filter);
+            releaseButton.interactable = labor.CanReleaseFrom(filter);
+            int staffed = filter.HasValue ? labor.Count(filter.Value, true) : labor.StaffedCount;
+            int total = filter.HasValue ? labor.Count(filter.Value) : labor.WorkplaceCount;
+            if (filterLabel != null)
+                filterLabel.text = filter switch
+                {
+                    ProductionKind.Farm => "FACILITY: FARMS  >",
+                    ProductionKind.Lumber => "FACILITY: LUMBER CAMPS  >",
+                    _ => "FACILITY: ALL  >"
+                };
+            status.text = "STAFF " + staffed + " / " + total + "   |   IDLE " + labor.Population.AvailableCivilians
+                + "\n" + (lastCanManage ? "Assign oldest / release newest" : "Manage during preparation");
         }
     }
 }

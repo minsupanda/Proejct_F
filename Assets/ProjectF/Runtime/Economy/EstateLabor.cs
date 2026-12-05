@@ -17,8 +17,11 @@ namespace ProjectF.Economy
         {
             get { int count = 0; foreach (var workplace in workplaces) if (workplace != null && workplace.HasWorker) count++; return count; }
         }
-        public bool CanAssign => CanManage && population.AvailableCivilians > 0 && StaffedCount < WorkplaceCount;
-        public bool CanRelease => CanManage && StaffedCount > 0;
+        public bool CanAssign => CanAssignTo(null);
+        public bool CanRelease => CanReleaseFrom(null);
+        public bool CanAssignTo(ProductionKind? kind) =>
+            CanManage && population.AvailableCivilians > 0 && FindVacancy(kind) != null;
+        public bool CanReleaseFrom(ProductionKind? kind) => CanManage && FindStaffed(kind) != null;
         public int Count(ProductionKind kind, bool staffedOnly = false)
         {
             int count = 0;
@@ -40,20 +43,34 @@ namespace ProjectF.Economy
             if (!workplace.TryAssign()) NotifyChanged();
         }
         internal void Unregister(ProductionWorkplace workplace) => workplaces.Remove(workplace);
-        public bool TryAssignNext()
+        public bool TryAssignNext() => TryAssignNext(null);
+        public bool TryAssignNext(ProductionKind? kind)
         {
-            if (!CanAssign) return false;
+            if (!CanManage || population.AvailableCivilians == 0) return false;
+            var site = FindVacancy(kind);
+            return site != null && site.TryAssign();
+        }
+        private ProductionWorkplace FindVacancy(ProductionKind? kind)
+        {
             foreach (var workplace in workplaces)
-                if (workplace != null && !workplace.HasWorker) return workplace.TryAssign();
-            return false;
+                if (Matches(workplace, kind) && !workplace.HasWorker) return workplace;
+            return null;
         }
-        public bool TryReleaseLast()
+        public bool TryReleaseLast() => TryReleaseLast(null);
+        public bool TryReleaseLast(ProductionKind? kind)
         {
-            if (!CanRelease) return false;
-            for (int i = workplaces.Count - 1; i >= 0; i--)
-                if (workplaces[i] != null && workplaces[i].HasWorker) return workplaces[i].TryRelease();
-            return false;
+            if (!CanManage) return false;
+            var site = FindStaffed(kind);
+            return site != null && site.TryRelease();
         }
+        private ProductionWorkplace FindStaffed(ProductionKind? kind)
+        {
+            for (int i = workplaces.Count - 1; i >= 0; i--)
+                if (Matches(workplaces[i], kind) && workplaces[i].HasWorker) return workplaces[i];
+            return null;
+        }
+        private static bool Matches(ProductionWorkplace site, ProductionKind? kind) =>
+            site != null && (!kind.HasValue || site.Kind == kind.Value);
         internal void NotifyChanged() => Changed?.Invoke();
     }
 }
