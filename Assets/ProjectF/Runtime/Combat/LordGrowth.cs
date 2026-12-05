@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace ProjectF.Combat
 {
-    public enum LordDiscipline { Martial, Leadership }
+    public enum LordDiscipline { Martial, Leadership, Governance }
 
     /// <summary>Victory milestones and permanent choices for this scene's lord. No combat XP.</summary>
     [DisallowMultipleComponent, RequireComponent(typeof(UnitCombat))]
@@ -20,6 +20,8 @@ namespace ProjectF.Combat
         public int Points { get; private set; }
         public int MartialRank { get; private set; }
         public int LeadershipRank { get; private set; }
+        public int GovernanceRank { get; private set; }
+        public int HarvestBonus => settings != null ? GovernanceRank * settings.HarvestPerRank : 0;
         // Purchased improvements persist through temporary disable and the lord's death.
         public int DamageBonus => settings != null ? MartialRank * settings.DamagePerRank : 0;
         public int CapacityBonus => settings != null ? LeadershipRank * settings.CapacityPerRank : 0;
@@ -58,16 +60,25 @@ namespace ProjectF.Combat
         public bool CanUpgrade(LordDiscipline discipline)
         {
             if (!CanInvest || Points < 1) return false;
-            return discipline == LordDiscipline.Martial ? MartialRank < settings.MaximumRank
-                : discipline == LordDiscipline.Leadership && LeadershipRank < settings.MaximumRank;
+            return discipline switch
+            {
+                LordDiscipline.Martial => MartialRank < settings.MaximumRank,
+                LordDiscipline.Leadership => LeadershipRank < settings.MaximumRank,
+                LordDiscipline.Governance => GovernanceRank < settings.MaximumRank,
+                _ => false
+            };
         }
         public bool TryUpgrade(LordDiscipline discipline)
         {
             if (!CanUpgrade(discipline)) return false;
             spending = true;
             Points--;
-            if (discipline == LordDiscipline.Martial) MartialRank++;
-            else LeadershipRank++;
+            switch (discipline)
+            {
+                case LordDiscipline.Martial: MartialRank++; break;
+                case LordDiscipline.Leadership: LeadershipRank++; break;
+                case LordDiscipline.Governance: GovernanceRank++; break;
+            }
             try { Changed?.Invoke(); }
             finally { spending = false; }
             return true;

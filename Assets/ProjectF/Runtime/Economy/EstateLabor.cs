@@ -8,6 +8,8 @@ namespace ProjectF.Economy
     public sealed class EstateLabor : MonoBehaviour
     {
         [SerializeField] private EstatePopulation population;
+        [SerializeField] private ProjectF.Combat.LordGrowth lordGrowth;
+        public int HarvestBonus => lordGrowth != null ? lordGrowth.HarvestBonus : 0;
         private readonly List<ProductionWorkplace> workplaces = new List<ProductionWorkplace>();
         public event Action Changed;
         public EstatePopulation Population => population;
@@ -34,8 +36,16 @@ namespace ProjectF.Economy
             if (population != null) return;
             Debug.LogError("Labor requires an estate population reference.", this); enabled = false;
         }
-        private void OnEnable() { if (population != null) population.Changed += NotifyChanged; }
-        private void OnDisable() { if (population != null) population.Changed -= NotifyChanged; }
+        private void OnEnable()
+        {
+            if (population != null) population.Changed += NotifyChanged;
+            if (lordGrowth != null) lordGrowth.Changed += NotifyChanged;
+        }
+        private void OnDisable()
+        {
+            if (population != null) population.Changed -= NotifyChanged;
+            if (lordGrowth != null) lordGrowth.Changed -= NotifyChanged;
+        }
         internal void Register(ProductionWorkplace workplace)
         {
             if (workplaces.Contains(workplace)) return;

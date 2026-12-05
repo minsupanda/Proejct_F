@@ -36,7 +36,7 @@ namespace ProjectF.Economy
             string hint = !lastCanConstruct ? "Work during preparation"
                 : staffed < total ? "Needs staff / WORKERS tab"
                 : "Needs trees within " + settings.GatheringRadius.ToString("0.#") + " units";
-            status.text = "LUMBER " + settings.WoodCost + "W / +" + settings.WoodPerCycle + "W / " + settings.CycleSeconds.ToString("0.#") + "s"
+            status.text = "LUMBER " + settings.WoodCost + "W / +" + (settings.WoodPerCycle + labor.HarvestBonus) + "W / " + settings.CycleSeconds.ToString("0.#") + "s"
                 + "\nSTAFF " + staffed + " / " + total + " / MAP WOOD " + construction.RemainingForestWood
                 + "\n" + hint;
         }
