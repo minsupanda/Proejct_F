@@ -200,6 +200,60 @@ namespace ProjectF.Tests
             Assert.That(tabs.ShowingLabor, Is.True);
         }
         [UnityTest]
+        public IEnumerator OneCivilianCanMoveFromOlderFarmToChosenLumberCampViaWorkersTab()
+        {
+            Set(population, "<Civilians>k__BackingField", 1);
+            Assert.That(construction.TryBuildFarm(new Vector2(-1, 0)), Is.EqualTo(PlacementResult.Available));
+            var camp = Build();
+            var farm = Object.FindAnyObjectByType<FarmProduction>();
+            Assert.That(farm.CanProduce, Is.True);
+            Assert.That(camp.CanProduce, Is.False);
+
+            var tabs = Object.FindAnyObjectByType<EconomyPanelTabs>();
+            yield return Click(Screen(tabs.transform.Find("Workers")));
+            var hud = Object.FindAnyObjectByType<LaborHUD>();
+            var filterButton = hud.transform.Find("Facility Filter");
+            var label = filterButton.GetComponentInChildren<UnityEngine.UI.Text>();
+            yield return Click(Screen(filterButton));
+            StringAssert.Contains("FARMS", label.text);
+            yield return Click(Screen(hud.transform.Find("Release")));
+            Assert.That(population.AvailableCivilians, Is.EqualTo(1));
+            yield return Click(Screen(filterButton));
+            StringAssert.Contains("LUMBER", label.text);
+            yield return Click(Screen(hud.transform.Find("Assign")));
+            Assert.That(population.AvailableCivilians, Is.Zero);
+            Assert.That(farm.CanProduce, Is.False);
+            Assert.That(camp.CanProduce, Is.True);
+            int wood = stockpile.Wood;
+            yield return Until(() => stockpile.Wood > wood);
+
+            yield return Click(Screen(tabs.transform.Find("Wood")));
+            yield return Click(Screen(tabs.transform.Find("Workers")));
+            StringAssert.Contains("LUMBER", label.text);
+            yield return Click(Screen(filterButton));
+            StringAssert.Contains("ALL", label.text);
+        }
+
+        [UnityTest]
+        public IEnumerator FilterCannotReleaseOtherFacilitiesOrBypassPreparation()
+        {
+            Build();
+            Assert.That(labor.CanReleaseFrom(ProductionKind.Farm), Is.False);
+            Assert.That(labor.TryReleaseLast(ProductionKind.Farm), Is.False);
+            Assert.That(labor.TryReleaseLast(ProductionKind.Lumber), Is.True);
+            Assert.That(labor.TryAssignNext(ProductionKind.Farm), Is.False);
+            Assert.That(population.AvailableCivilians, Is.EqualTo(8));
+            Time.timeScale = 0;
+            Assert.That(labor.TryAssignNext(ProductionKind.Lumber), Is.False);
+            Time.timeScale = 1;
+            invasion.Begin();
+            Assert.That(labor.CanAssignTo(ProductionKind.Lumber), Is.False);
+            Assert.That(labor.TryAssignNext(ProductionKind.Lumber), Is.False);
+            yield return null;
+            Assert.That(population.AssignedWorkers, Is.Zero);
+        }
+
+        [UnityTest]
         public IEnumerator RestartRestoresForestAndClearsLabor()
         {
             Build(); yield return Until(() => stockpile.Wood > 45);
