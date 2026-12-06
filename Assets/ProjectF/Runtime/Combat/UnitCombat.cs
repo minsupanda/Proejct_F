@@ -41,9 +41,16 @@ namespace ProjectF.Combat
         public bool IsAlive => Health > 0 && isActiveAndEnabled && unit != null && unit.isActiveAndEnabled;
         public bool IsPlayerControlled => faction == UnitFaction.Player && IsAlive;
         public bool IsRegularSoldier => IsPlayerControlled && proficiency != null && lordGrowth == null;
-        public int ShieldReduction { get; private set; }
+        private int baseShieldReduction;
+        private EstateArmory shieldIssuer;
+        public int ShieldReduction => baseShieldReduction + (shieldIssuer != null ? shieldIssuer.ResearchedBonus : 0);
         internal bool CanEquipShield => IsRegularSoldier && ShieldReduction == 0;
-        internal void EquipShield(int reduction) => ShieldReduction = reduction;
+        internal bool EquippedBy(EstateArmory armory) => shieldIssuer == armory && gameObject.scene == armory.gameObject.scene;
+        internal void EquipShield(int reduction, EstateArmory armory)
+        {
+            baseShieldReduction = reduction;
+            shieldIssuer = armory;
+        }
         public UnitCombat Target { get; private set; }
         public WallStructure WallTarget { get; private set; }
         public CommandableUnit Unit => unit;

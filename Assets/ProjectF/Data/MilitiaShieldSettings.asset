@@ -14,3 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: ProjectF.Runtime::ProjectF.Combat.MilitiaShieldSettings
   woodCost: 10
   damageReduction: 2
+  researchWood: 20
+  researchFood: 8
+  researchSeconds: 12
+  researchBonus: 1
