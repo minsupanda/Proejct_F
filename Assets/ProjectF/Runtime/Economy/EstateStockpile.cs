@@ -36,6 +36,16 @@ namespace ProjectF.Economy
             return true;
         }
 
+        internal bool TrySpendResources(int wood, int food, Action commit)
+        {
+            if (!CanPay(wood, food)) return false;
+            Wood -= wood;
+            Food -= food;
+            try { commit(); }
+            finally { Changed?.Invoke(); }
+            return true;
+        }
+
         internal bool CanRefund(EstatePayment payment) => Owns(payment) && CanAddWood(payment.Wood)
             && payment.Food <= FoodCapacity - Food;
 

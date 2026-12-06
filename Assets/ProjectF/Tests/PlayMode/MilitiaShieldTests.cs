@@ -107,6 +107,71 @@ namespace ProjectF.Tests
             Assert.That(other.Health, Is.EqualTo(unarmored - 7));
         }
         [UnityTest]
+        public IEnumerator ResearchChargesBothResourcesOnceAndPausesOutsidePreparation()
+        {
+            Assert.That(armory.TryIssue(soldier), Is.True);
+            Assert.That(armory.TryResearch(soldier), Is.False);
+            Assert.That(stock.Wood, Is.EqualTo(70));
+            Assert.That(stock.TryAddFood(8), Is.True);
+            int notifications = 0;
+            Action listener = () =>
+            {
+                notifications++;
+                Assert.That(armory.ResearchRemaining, Is.Positive);
+                Assert.That(armory.TryResearch(soldier), Is.False);
+                Assert.That(stock.Wood, Is.EqualTo(50));
+                Assert.That(stock.Food, Is.Zero);
+                Assert.That(stock.ReservedFoodCapacity, Is.Zero);
+            };
+            stock.Changed += listener;
+            try { Assert.That(armory.TryResearch(soldier), Is.True); }
+            finally { stock.Changed -= listener; }
+            Assert.That(notifications, Is.EqualTo(1));
+            float remaining = armory.ResearchRemaining;
+            Time.timeScale = 0;
+            yield return null;
+            Assert.That(armory.ResearchRemaining, Is.EqualTo(remaining));
+            Time.timeScale = 1;
+            Assert.That(invasion.Begin(), Is.True);
+            yield return null;
+            Assert.That(armory.ResearchRemaining, Is.EqualTo(remaining));
+            Assert.That(soldier.ShieldReduction, Is.EqualTo(2));
+        }
+
+        [UnityTest]
+        public IEnumerator ResearchButtonImprovesExistingAndFutureShieldsForThisEstate()
+        {
+            var other = Object.FindObjectsByType<UnitCombat>().First(u => u.IsRegularSoldier && u != soldier);
+            stock.TryAddFood(8);
+            Assert.That(armory.TryResearch(soldier), Is.False);
+            yield return Click(Camera.main.WorldToScreenPoint(soldier.transform.position));
+            yield return new WaitForSeconds(.16f);
+            var button = Object.FindAnyObjectByType<ShieldHUD>().transform.Find("Militia Shield").GetComponent<Button>();
+            var rect = (RectTransform)button.transform;
+            Vector2 point = RectTransformUtility.WorldToScreenPoint(null, rect.TransformPoint(rect.rect.center));
+            yield return Click(point);
+            Assert.That(button.interactable, Is.True);
+            yield return Click(point);
+            Assert.That(armory.ResearchRemaining, Is.Positive);
+            Time.timeScale = 5;
+            yield return new WaitForSeconds(armory.Settings.ResearchSeconds + .3f);
+            Time.timeScale = 1;
+            Assert.That(button.GetComponentInChildren<Text>().text, Does.Contain("BLOCK 3"));
+            Assert.That(armory.TryResearch(soldier), Is.False);
+            Assert.That(other.ShieldReduction, Is.Zero);
+            Assert.That(armory.TryIssue(other), Is.True);
+            Assert.That(other.ShieldReduction, Is.EqualTo(3));
+            Assert.That(invasion.Begin(), Is.True);
+            float deadline = Time.realtimeSinceStartup + 12;
+            while (invasion.Members.Count == 0 && Time.realtimeSinceStartup < deadline) yield return null;
+            int health = soldier.Health;
+            soldier.ReceiveDamage(7, invasion.Members.First());
+            Assert.That(soldier.Health, Is.EqualTo(health - 4));
+            yield return SceneManager.LoadSceneAsync("BasicCombat");
+            Assert.That(Object.FindAnyObjectByType<EstateArmory>().ResearchedBonus, Is.Zero);
+        }
+
+        [UnityTest]
         public IEnumerator SelectionButtonEquipsOnlySelectedSoldierAndRestartsCleanly()
         {
             yield return Click(Camera.main.WorldToScreenPoint(soldier.transform.position));

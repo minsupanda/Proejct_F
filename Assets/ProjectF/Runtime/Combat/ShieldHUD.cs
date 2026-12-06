@@ -12,7 +12,8 @@ namespace ProjectF.Combat
         [SerializeField] private Button button;
         [SerializeField] private Text caption;
         private UnitCombat shown;
-        private bool lastCanIssue;
+        private bool lastCanAct;
+        private int lastSeconds;
         private int lastArmor = -1;
         private float nextRefresh;
 
@@ -37,23 +38,37 @@ namespace ProjectF.Combat
         }
         private void Issue()
         {
-            armory.TryIssue(SelectedSoldier());
+            var soldier = SelectedSoldier();
+            if (soldier != null && soldier == shown)
+            {
+                if (lastArmor > 0) armory.TryResearch(soldier);
+                else armory.TryIssue(soldier);
+            }
             Refresh(true);
         }
         private void Refresh(bool force)
         {
             var soldier = SelectedSoldier();
-            bool canIssue = armory.CanIssue(soldier);
             int armor = soldier != null ? soldier.ShieldReduction : 0;
-            if (!force && ReferenceEquals(shown, soldier) && lastCanIssue == canIssue && lastArmor == armor) return;
+            bool canAct = armor > 0 ? armory.CanResearch(soldier) : armory.CanIssue(soldier);
+            int seconds = Mathf.CeilToInt(armory.ResearchRemaining);
+            if (!force && ReferenceEquals(shown, soldier) && lastCanAct == canAct && lastArmor == armor && lastSeconds == seconds) return;
             shown = soldier;
-            lastCanIssue = canIssue;
+            lastCanAct = canAct;
+            lastSeconds = seconds;
             lastArmor = armor;
             button.gameObject.SetActive(soldier != null);
             if (soldier == null) return;
-            button.interactable = canIssue;
-            caption.text = armor > 0 ? "SHIELD / BLOCK " + armor
-                : "ISSUE SHIELD / " + armory.Settings.WoodCost + " WOOD";
+            button.interactable = canAct;
+            if (armor == 0)
+            {
+                caption.text = "ISSUE SHIELD / " + armory.Settings.WoodCost + " WOOD";
+                return;
+            }
+            string title = "SHIELD / BLOCK " + armor;
+            if (armory.ResearchedBonus > 0) caption.text = title + "\nRESEARCH COMPLETE";
+            else if (seconds > 0) caption.text = title + "\nRESEARCH / " + seconds + "s";
+            else caption.text = title + "\nRESEARCH " + armory.Settings.ResearchWood + "W + " + armory.Settings.ResearchFood + "F";
         }
     }
 }
