@@ -5,6 +5,7 @@ Unity 6000.6.0f1 / 2D 전략 게임 프로토타입.
 ## 지금 확인할 기능
 
 Unity 상단 **Project F → Open Gameplay → Play**.
+침공 준비 중 일반 병사 한 명을 선택하고 **ISSUE SHIELD / 10 WOOD**를 누르면 그 병사가 받는 적의 타격 피해가 2 줄어듭니다. [민병 방패 사용법](Docs/Features/MilitiaShields.md)
 **WOOD → BUILD LUMBER CAMP**로 나무 근처에 벌목소를 짓습니다. 목재 35와 유휴 주민 1명이 있으면 4초마다 주변 나무에서 목재를 최대 5만큼 채집합니다. [벌목소 사용법](Docs/Features/LumberCamp.md)
 **WORKERS → FACILITY**를 누르면 전체·농장·벌목소 순으로 대상을 선택합니다. 식량 생산을 줄이고 벌목을 늘리려면 **FARMS → RELEASE -1**로 주민을 해제한 뒤 **LUMBER CAMPS → ASSIGN +1**로 옮기세요.
 농장을 지으면 유휴 주민 1명을 자동으로 노동에 배치합니다. **WORKERS → RELEASE -1**로 해제하면 생산을 멈추고 주민을 병사 모집에 사용할 수 있습니다. **ASSIGN +1**로 다시 배치하면 남은 수확 시간부터 생산합니다. **HOUSING**의 IDLE / TRAIN / WORK는 유휴·훈련 예약·생산 노동 인원입니다.

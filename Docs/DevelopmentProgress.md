@@ -45,6 +45,8 @@
 | 주민의 농장 노동 배치 | main 병합 `5bb716f`, 전체 352개·실제 실행·Windows 빌드 통과 | [ProductionLabor](Features/ProductionLabor.md) |
 | 벌목소 건설·유한 목재 생산 | main 병합 `81c6dee`, 전체 367개·실제 실행·Windows 빌드 통과 | [LumberCamp](Features/LumberCamp.md) |
 
+영주 통치 성장과 민병 방패 지급을 검증했습니다. 통치 성장 전체 검사 371개, 방패 전체 검사 375개 및 Windows 실행 검사를 통과했습니다. [민병 방패](Features/MilitiaShields.md)
+
 시설별 노동 배치는 main `56e6a04`에 병합했습니다. 전체 369개 검사와 Windows 실행을 확인했습니다. [시설별 배치](Features/ProductionLabor.md)
 
 추가 생산 시설·이동하는 일꾼·운반·공성 장비·작업자 수리, 영웅·병종·지휘력, 캠페인 침공 일정·포탈 성장, 정찰·지도, 외교·작위 등은 기획 단계입니다.

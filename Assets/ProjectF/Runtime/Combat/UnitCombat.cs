@@ -40,6 +40,10 @@ namespace ProjectF.Combat
         internal void InitializeSupply(ArmySupply value) => supply = value;
         public bool IsAlive => Health > 0 && isActiveAndEnabled && unit != null && unit.isActiveAndEnabled;
         public bool IsPlayerControlled => faction == UnitFaction.Player && IsAlive;
+        public bool IsRegularSoldier => IsPlayerControlled && proficiency != null && lordGrowth == null;
+        public int ShieldReduction { get; private set; }
+        internal bool CanEquipShield => IsRegularSoldier && ShieldReduction == 0;
+        internal void EquipShield(int reduction) => ShieldReduction = reduction;
         public UnitCombat Target { get; private set; }
         public WallStructure WallTarget { get; private set; }
         public CommandableUnit Unit => unit;
@@ -228,6 +232,8 @@ namespace ProjectF.Combat
         public void ReceiveDamage(int damage, UnitCombat source = null)
         {
             if (!IsAlive || damage <= 0 || (source != null && !source.CanAttack(this))) return;
+            if (source != null && ShieldReduction > 0)
+                damage = Mathf.Max(1, damage - ShieldReduction);
             Health = Mathf.Max(0, Health - damage);
             HealthChanged?.Invoke();
             if (Health == 0)
